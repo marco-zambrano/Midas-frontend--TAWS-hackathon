@@ -1,7 +1,12 @@
-# taws-frontend
+# Midas: frontend
 
-Angular frontend for the TAWS hackathon project. Standalone components, Signals for state
-(no NgRx), SSE streaming chat client.
+![Cover of Midas, 3rd place at the TAWS hackathon, ESPOL](docs/portada.webp)
+
+Web client of Midas, a market analysis assistant built for the TAWS hackathon at ESPOL, where it took 3rd place. It has a market radar, a streaming chat with voice, scenarios, briefings, watchlists and notes. Built with Angular 21, standalone components and Signals for state (no NgRx).
+
+**Live:** [taws-frontend.vercel.app](https://taws-frontend.vercel.app)
+
+The API is [Midas-backend--TAWS-hackathon](https://github.com/marco-zambrano/Midas-backend--TAWS-hackathon). This repository is a fork of [StevSant/taws-frontend](https://github.com/StevSant/taws-frontend).
 
 ## Quickstart
 
@@ -11,7 +16,7 @@ npm start
 ```
 
 Serves on `http://localhost:4200`. By default it talks to the backend at
-`http://localhost:8000` — start the FastAPI backend separately (see `taws-backend`).
+`http://localhost:8000` — start the FastAPI backend separately.
 
 ## Pointing at a different API
 
@@ -38,7 +43,10 @@ export const environment = {
 | `npm run watch` | Dev build in watch mode |
 | `npm run format` | Format `src/` with Prettier |
 | `npm run format:check` | Check formatting without writing |
-| `npm test` | Test runner (scaffolded, no tests during the hackathon) |
+| `npm test` | Unit tests (Vitest) |
+| `npm run typecheck` | Type-check without building |
+| `npm run e2e` | End-to-end tests (Playwright) |
+| `npm run e2e:ui` | End-to-end tests with the Playwright UI |
 
 ## Structure
 
@@ -81,16 +89,6 @@ trigger, the Vercel deploy.
   app — the values must be edited directly in `src/environments/environment.prod.ts`
   before the build Vercel runs picks them up.
 
-### Pre-deploy checklist (blocking — do not deploy to prod until these are resolved)
+### Before you deploy your own copy
 
-- [ ] `environment.prod.ts` → `apiBaseUrl` still points at `http://localhost:8000`
-      (tracked in issue #30). Update it to the backend's real AWS App Runner URL once
-      that exists — the backend was not deployed as of this change, so there is nothing
-      real to point at yet. This is a sequencing dependency on the backend deploy, not
-      something the frontend side can resolve on its own.
-- [ ] `environment.prod.ts` → `supabaseAnonKey` is empty (per issue #27's review). Fill it
-      with the real anon/public key from the Supabase project dashboard (Project Settings
-      -> API) before production auth will work.
-- [ ] A Vercel project needs to be created and linked to this repo by someone with account
-      access (`vercel link` or "Import Git Repository" in the dashboard) — not available
-      in this sandbox, so no live deploy has been performed or claimed.
+`environment.prod.ts` points at the team's API and Supabase project. Replace `apiBaseUrl` and the Supabase URL and anon key with yours.
